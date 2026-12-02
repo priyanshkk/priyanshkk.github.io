@@ -609,3 +609,16 @@
     transition: none !important;
   }
 }
+
+/* Light theme: acidic text needs a darker ink to stay readable on paper. */
+[data-theme="light"] .arcade-stat strong,
+[data-theme="light"] .arcade__tab:hover,
+[data-theme="light"] .arcade__tab:focus-visible,
+[data-theme="light"] .arcade__tab.is-active,
+[data-theme="light"] .memory-card__back,
+[data-theme="light"] .type-meta b,
+[data-theme="light"] .badge-chip.is-unlocked,
+[data-theme="light"] .arcade__restart--ghost:hover,
+[data-theme="light"] .arcade__restart--ghost:focus-visible {
+  color: var(--acid-ink);
+}

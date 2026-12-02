@@ -30,7 +30,8 @@
       content="Python, TypeScript, FastAPI, AI, RAG and privacy-first CLI tools. Open to collaborations and full-time roles."
     />
     <meta name="twitter:image" content="https://priyanshkk.github.io/assets/og-preview.svg" />
-    <meta name="theme-color" content="#050505" />
+    <meta name="theme-color" content="#050505" id="metaThemeColor" />
+    <meta name="color-scheme" content="dark light" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -60,6 +61,16 @@
     </script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23050505'/><text x='50' y='68' font-family='monospace' font-size='46' font-weight='bold' fill='%23d4ff3f' text-anchor='middle'>PK</text></svg>" />
     <script>document.documentElement.classList.add('js');</script>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('pk-theme');
+          document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -137,6 +148,15 @@
       <button class="nav__ai magnetic" id="aiTrigger" type="button" data-cursor="FIND" aria-label="Open quick find palette (Ctrl or Cmd + K)">
         FIND <kbd>Ctrl K</kbd>
       </button>
+      <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode" data-cursor="THEME">
+        <span class="theme-switch__orb" aria-hidden="true">
+          <span class="theme-switch__sun"></span>
+          <span class="theme-switch__moon"></span>
+        </span>
+        <span class="theme-switch__label" aria-hidden="true">
+          <span class="theme-switch__roll" id="themeLabel"><span>DARK</span><span>LIGHT</span></span>
+        </span>
+      </button>
       <a class="nav__cta magnetic" href="https://github.com/priyanshkk" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
         GitHub <span aria-hidden="true">↗</span>
       </a>
@@ -167,6 +187,18 @@
               <span class="line"><span data-text="FEELS LIKE">FEELS LIKE</span></span>
               <span class="line"><span class="txt-accent" data-text="MAGIC.">MAGIC.</span></span>
             </h1>
+            <div class="hero__kinetic" data-fade>
+              <span class="hero__kinetic-label">Currently building</span>
+              <span class="kinetic" aria-hidden="true">
+                <span class="kinetic__track" id="heroKinetic">
+                  <span>privacy-first tools</span>
+                  <span>offline AI systems</span>
+                  <span>developer CLIs</span>
+                  <span>delightful interfaces</span>
+                </span>
+              </span>
+              <span class="sr-only">Currently building privacy-first tools, offline AI systems, developer CLIs and delightful interfaces.</span>
+            </div>
             <p class="hero__lead" data-fade>
               I'm <strong>Priyanshu Kumar</strong> — an open-source builder turning messy
               problems into privacy-first tools, CLIs and AI systems that actually work offline.
@@ -206,6 +238,7 @@
               <span><b>22</b> public repos</span>
               <span><b>9</b> shipped builds</span>
               <span><b>0</b> trackers</span>
+              <span class="hero__meta-clock"><span class="pulse"></span> IST <b id="istClock">--:--:--</b></span>
             </div>
           </div>
 
@@ -816,6 +849,14 @@
       </section>
     </main>
 
+    <button class="scroll-ring" id="scrollRing" type="button" aria-label="Back to top" data-cursor="TOP">
+      <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <circle class="scroll-ring__track" cx="22" cy="22" r="19"></circle>
+        <circle class="scroll-ring__bar" id="scrollRingBar" cx="22" cy="22" r="19"></circle>
+      </svg>
+      <span aria-hidden="true">↑</span>
+    </button>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- QUICK FIND PALETTE -->
@@ -838,6 +879,7 @@
           <span><kbd>↵</kbd> GOOGLE</span>
           <span><kbd>G</kbd> GITHUB</span>
           <span><kbd>/</kbd> SECTIONS</span>
+          <span><kbd>T</kbd> THEME</span>
         </div>
       </div>
     </div>
