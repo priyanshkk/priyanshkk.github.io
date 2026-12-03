@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1365 768" width="1365" height="768" role="img" aria-label="agent-skillkit validate output">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f0e"/>
+      <stop offset="0.55" stop-color="#101917"/>
+      <stop offset="1" stop-color="#0a1413"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.18" r="0.7">
+      <stop offset="0" stop-color="#3ef2b0" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#3ef2b0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" fill="none" stroke="#1c2b28" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1365" height="768" fill="url(#bg)"/>
+  <rect width="1365" height="768" fill="url(#grid)" opacity="0.55"/>
+  <rect width="1365" height="768" fill="url(#glow)"/>
+
+  <g font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="26">
+    <text x="120" y="120" fill="#7d8f8b" font-size="20" letter-spacing="6">AGENT-SKILLKIT</text>
+    <text x="120" y="176" fill="#e8f5f0" font-size="34">portable skill packs, one CLI</text>
+
+    <g transform="translate(120 236)">
+      <rect width="820" height="420" rx="18" fill="#07100f" stroke="#1e332f"/>
+      <circle cx="34" cy="34" r="7" fill="#ff6058"/>
+      <circle cx="58" cy="34" r="7" fill="#ffbd2e"/>
+      <circle cx="82" cy="34" r="7" fill="#28c840"/>
+      <text x="140" y="42" fill="#5d716d" font-size="18">zsh — agent-skillkit</text>
+
+      <g transform="translate(34 96)" font-size="24">
+        <text fill="#3ef2b0">$</text><text x="34" fill="#d8e9e4">skillkit validate</text>
+
+        <g transform="translate(34 56)" font-size="22">
+          <text fill="#3ef2b0">ok</text><text x="70" fill="#9fb3af">api-contract-diff</text>
+          <text y="40" fill="#3ef2b0">ok</text><text x="70" y="40" fill="#9fb3af">log-triage</text>
+          <text y="80" fill="#3ef2b0">ok</text><text x="70" y="80" fill="#9fb3af">pr-review</text>
+          <text y="120" fill="#3ef2b0">ok</text><text x="70" y="120" fill="#9fb3af">release-notes</text>
+          <text y="160" fill="#3ef2b0">ok</text><text x="70" y="160" fill="#9fb3af">sql-explain</text>
+        </g>
+
+        <text y="284" fill="#d8e9e4" font-size="22"><tspan fill="#3ef2b0">5/5</tspan> skills valid</text>
+        <text y="322" fill="#5d716d" font-size="18">tests 9 · pass 9 · deps 0</text>
+      </g>
+    </g>
+
+    <g transform="translate(990 268)" font-size="19" fill="#8fa5a0">
+      <text y="0" fill="#3ef2b0" font-size="17" letter-spacing="3">TARGETS</text>
+      <text y="42">claude  .claude/skills</text>
+      <text y="78">agents  .agents/skills</text>
+      <text y="114">cursor  .cursor/rules</text>
+
+      <text y="196" fill="#3ef2b0" font-size="17" letter-spacing="3">COMMANDS</text>
+      <text y="238">list · validate · info</text>
+      <text y="274">install · remove · new</text>
+
+      <rect x="0" y="320" width="240" height="52" rx="26" fill="none" stroke="#2b4640"/>
+      <text x="26" y="352" fill="#d8e9e4" font-size="17">node 18+ · MIT</text>
+    </g>
+  </g>
+</svg>
