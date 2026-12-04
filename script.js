@@ -13,6 +13,7 @@
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const hasGSAP = typeof window.gsap !== 'undefined';
   const hasST = hasGSAP && typeof window.ScrollTrigger !== 'undefined';
+  if (hasST) document.documentElement.classList.add('has-st');
 
   if (hasST) gsap.registerPlugin(ScrollTrigger);
   if (reduced || !hasGSAP) root.classList.add('no-motion');
@@ -183,14 +184,30 @@
 
     if (!hasST || reduced) return;
 
-    // Section headings
+    // Section headings / eyebrow bars
     document.querySelectorAll('[data-reveal]').forEach(function (el) {
-      gsap.from(el, {
-        y: 42,
-        opacity: 0,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+      var isHead = el.classList.contains('section-head');
+      var isEyebrow = el.classList.contains('eyebrow-bar');
+      gsap.fromTo(el,
+        { y: isEyebrow ? 14 : 42, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: isEyebrow ? 0.75 : 0.95,
+          ease: 'power3.out',
+          onStart: function () { el.classList.add('is-in'); },
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+        }
+      );
+    });
+
+    // Section frame ticks
+    document.querySelectorAll('.section').forEach(function (sec) {
+      ScrollTrigger.create({
+        trigger: sec,
+        start: 'top 82%',
+        once: true,
+        onEnter: function () { sec.classList.add('is-in'); }
       });
     });
 
