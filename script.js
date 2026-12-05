@@ -189,10 +189,11 @@
       var isHead = el.classList.contains('section-head');
       var isEyebrow = el.classList.contains('eyebrow-bar');
       gsap.fromTo(el,
-        { y: isEyebrow ? 14 : 42, opacity: 0 },
+        { y: isEyebrow ? 14 : 42, opacity: 0, filter: isEyebrow ? 'blur(0px)' : 'blur(7px)' },
         {
           y: 0,
           opacity: 1,
+          filter: 'blur(0px)',
           duration: isEyebrow ? 0.75 : 0.95,
           ease: 'power3.out',
           onStart: function () { el.classList.add('is-in'); },
@@ -2207,4 +2208,22 @@
     }, { passive: true });
     window.addEventListener('resize', update);
     update();
+  })();
+
+
+  /* ------------------------------------------------------------
+     PREMIUM DETAIL LAYER - spotlight tracking + blur reveal
+     ------------------------------------------------------------ */
+  (function initPremiumDetails() {
+    // Pointer spotlight on premium surface cards (v23/v24 clean-frame feel)
+    var cards = document.querySelectorAll('.project, .bento__card, .signal-card, .pulsefeed__metric');
+    cards.forEach(function (card) {
+      card.classList.add('spotlight');
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    });
+
   })();

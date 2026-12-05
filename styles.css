@@ -3677,3 +3677,33 @@ html[data-theme="light"] .pulsefeed__card-index{ color:rgba(0,0,0,.2); }
 .scroll-progress{ position:fixed; top:0; left:0; right:0; height:2px; z-index:1200; background:rgba(255,255,255,.04); pointer-events:none; }
 .scroll-progress__bar{ display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:linear-gradient(90deg, var(--acid), #7ef7d8 45%, #7bc8ff); box-shadow:0 0 18px rgba(212,255,63,.45); will-change:transform; }
 html[data-theme="light"] .scroll-progress{ background:rgba(0,0,0,.06); }
+
+/* premium detail layer - texture, hairline glows, technical labels */
+body::after{
+  content:""; position:fixed; inset:0; z-index:9999; pointer-events:none; opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:soft-light;
+}
+html[data-theme="light"] body::after{ opacity:.025; mix-blend-mode:multiply; }
+
+.signal-card{ position:relative; }
+.signal-card::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none; opacity:0;
+  background:linear-gradient(135deg, rgba(212,255,63,.55), transparent 34%, transparent 66%, rgba(126,247,216,.4));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  transition:opacity .4s ease;
+}
+.signal-card:hover::before{ opacity:1; }
+
+.spotlight{ position:relative; overflow:hidden; isolation:isolate; }
+.spotlight::after{
+  content:""; position:absolute; width:320px; height:320px; border-radius:50%; pointer-events:none; z-index:-1;
+  left:var(--mx,50%); top:var(--my,50%); transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(212,255,63,.12), transparent 65%); opacity:0; transition:opacity .35s ease;
+}
+.spotlight:hover::after{ opacity:1; }
+
+@media (prefers-reduced-motion: reduce){ body::after{ display:none; } }
+
+/* blur-to-sharp lock (reference v23 soft -> crisp final frame) handled in GSAP reveal */
