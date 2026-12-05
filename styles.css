@@ -3707,3 +3707,61 @@ html[data-theme="light"] body::after{ opacity:.025; mix-blend-mode:multiply; }
 @media (prefers-reduced-motion: reduce){ body::after{ display:none; } }
 
 /* blur-to-sharp lock (reference v23 soft -> crisp final frame) handled in GSAP reveal */
+
+
+/* ===== BUILDER VAULT (premium curated shelf) ===== */
+.hero__float-card{
+  position:absolute; z-index:5; padding:14px 16px 12px; min-width:180px;
+  border:1px solid rgba(255,255,255,.10);
+  background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+  backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: 0 18px 50px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.hero__float-card--a{ left:-18px; top:18%; transform: rotate(-6deg); }
+.hero__float-card--b{ right:-10px; bottom:14%; transform: rotate(5deg); }
+.hero__float-k{ display:block; font-size:10px; letter-spacing:.22em; color:var(--acid, #d4ff3f); margin-bottom:8px; font-weight:700; }
+.hero__float-card strong{ display:block; font-family:var(--serif, Georgia, serif); font-size:20px; line-height:1.05; color:var(--txt, #eef2e6); margin-bottom:6px; }
+.hero__float-card small{ display:block; font-size:11px; color:var(--muted, #9aa38f); letter-spacing:.04em; }
+@media (max-width: 1100px){ .hero__float-card{ display:none; } }
+
+.vault{ position:relative; overflow:clip; }
+.vault__grid{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px; margin-top:28px;
+}
+.vault-card{
+  position:relative; display:flex; flex-direction:column; min-height:220px; padding:26px 24px 22px;
+  text-decoration:none; color:inherit; border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .35s ease, background .35s ease;
+  overflow:hidden;
+}
+.vault-card::before{
+  content:""; position:absolute; inset:-1px; pointer-events:none;
+  background: radial-gradient(500px circle at var(--mx,20%) var(--my,20%), rgba(212,255,63,.12), transparent 42%);
+  opacity:0; transition:opacity .35s ease;
+}
+.vault-card:hover{ transform:translateY(-6px); border-color:rgba(212,255,63,.28); box-shadow:0 24px 70px rgba(0,0,0,.28); }
+.vault-card:hover::before{ opacity:1; }
+.vault-card__no{ position:absolute; top:18px; right:18px; font-size:11px; letter-spacing:.18em; color:rgba(255,255,255,.28); font-weight:700; }
+.vault-card__kind{ display:inline-flex; align-self:flex-start; font-size:10px; letter-spacing:.2em; font-weight:700; color:var(--acid,#d4ff3f); padding:7px 10px; border:1px solid rgba(212,255,63,.22); background:rgba(212,255,63,.06); margin-bottom:22px; }
+.vault-card h3{ font-family:var(--serif, Georgia, serif); font-size:clamp(28px,2.6vw,40px); line-height:.98; letter-spacing:-.03em; margin:0 0 14px; color:var(--txt,#eef2e6); max-width:10ch; }
+.vault-card p{ font-size:14px; line-height:1.75; color:var(--muted,#9aa38f); max-width:30ch; margin:0 0 auto; padding-bottom:22px; }
+.vault-card__go{ margin-top:auto; font-size:11px; letter-spacing:.18em; font-weight:700; color:var(--txt,#eef2e6); display:inline-flex; align-items:center; gap:10px; }
+.vault-card__go::before{ content:""; width:28px; height:1px; background:var(--acid,#d4ff3f); transition:width .3s ease; }
+.vault-card:hover .vault-card__go::before{ width:42px; }
+
+@media (max-width: 980px){ .vault__grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width: 640px){ .vault__grid{ grid-template-columns:1fr; } .vault-card{ min-height:190px; } }
+
+[data-theme="light"] .hero__float-card{
+  background:linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.58));
+  border-color:rgba(42,43,36,.1); box-shadow:0 18px 50px rgba(42,43,36,.1);
+}
+[data-theme="light"] .hero__float-card strong{ color:#1c1e18; }
+[data-theme="light"] .hero__float-card small{ color:#5c6256; }
+[data-theme="light"] .vault-card{ background:linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.42)); border-color:rgba(42,43,36,.1); }
+[data-theme="light"] .vault-card:hover{ border-color:rgba(42,43,36,.28); box-shadow:0 24px 60px rgba(42,43,36,.1); }
+[data-theme="light"] .vault-card h3,[data-theme="light"] .vault-card__go{ color:#1c1e18; }
+[data-theme="light"] .vault-card p{ color:#575d52; }
+[data-theme="light"] .vault-card__kind{ color:#4a5a12; border-color:rgba(74,90,18,.2); background:rgba(184,216,59,.16); }
+[data-theme="light"] .vault-card__no{ color:rgba(42,43,36,.28); }
