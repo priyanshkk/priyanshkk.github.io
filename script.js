@@ -454,7 +454,7 @@
       // Outer wireframe shell
       const shell = new THREE.Mesh(
         new THREE.IcosahedronGeometry(1.58, 1),
-        new THREE.MeshBasicMaterial({ color: 0xd4ff3f, wireframe: true, transparent: true, opacity: 0.32 })
+        new THREE.MeshBasicMaterial({ color: 0xd4af37, wireframe: true, transparent: true, opacity: 0.32 })
       );
       group.add(shell);
 
@@ -475,7 +475,7 @@
       ));
 
       // Orbital rings
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0xd4ff3f, transparent: true, opacity: 0.34 });
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.34 });
       const ringA = new THREE.Mesh(new THREE.TorusGeometry(2.18, 0.008, 6, 160), ringMat);
       ringA.rotation.x = 1.15;
       group.add(ringA);
@@ -675,7 +675,7 @@
       camera.position.set(5.4, 5.1, 7.4);
 
       scene.add(new THREE.AmbientLight(0xffffff, 0.72));
-      const keyLight = new THREE.DirectionalLight(0xd4ff3f, 1.55);
+      const keyLight = new THREE.DirectionalLight(0xd4af37, 1.55);
       keyLight.position.set(4, 8, 5);
       scene.add(keyLight);
       const rimLight = new THREE.PointLight(0x3ee8ff, 16, 18);
@@ -689,7 +689,7 @@
       ground.rotation.x = -Math.PI / 2;
       scene.add(ground);
 
-      const grid = new THREE.GridHelper(14, 28, 0xd4ff3f, 0x223026);
+      const grid = new THREE.GridHelper(14, 28, 0xd4af37, 0x2b2519);
       grid.material.transparent = true;
       grid.material.opacity = 0.19;
       scene.add(grid);
@@ -750,7 +750,7 @@
 
       const car = new THREE.Group();
       const bodyMat = new THREE.MeshStandardMaterial({
-        color: 0xd4ff3f, emissive: 0x2d3c05, roughness: 0.34, metalness: 0.46
+        color: 0xd4af37, emissive: 0x3a2f08, roughness: 0.34, metalness: 0.46
       });
       const body = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.34, 1.5), bodyMat);
       body.position.y = 0.3;
@@ -779,7 +779,7 @@
 
       const crateData = [
         {
-          name: 'workflowguard', color: 0xd4ff3f, pos: [-1.7, -1.2],
+          name: 'workflowguard', color: 0xd4af37, pos: [-1.7, -1.2],
           text: 'Offline GitHub Actions linter that catches unpinned actions, broad tokens and pwn-requests before they ship.'
         },
         {
@@ -791,7 +791,7 @@
           text: 'Docker Compose validator for homelabs and CI — secrets, port conflicts and privileged containers.'
         },
         {
-          name: 'gitwhisper', color: 0xd4ff3f, pos: [-2.7, 2.1],
+          name: 'gitwhisper', color: 0xd4af37, pos: [-2.7, 2.1],
           text: 'Privacy-first CLI that catches leaked secrets, writes clean commits and generates PR summaries offline.'
         },
         {
@@ -1068,11 +1068,11 @@
     let W = 0, H = 0, visible = true, t = 0;
     const pointer = { x: 0.5, y: 0.5 };
     const blobs = [
-      { x: 0.42, y: 0.44, r: 0.3, rgb: '212,255,63', sx: 0.006, sy: 0.004 },
+      { x: 0.42, y: 0.44, r: 0.3, rgb: '212,175,55', sx: 0.006, sy: 0.004 },
       { x: 0.62, y: 0.52, r: 0.26, rgb: '62,232,255', sx: 0.004, sy: 0.007 },
       { x: 0.52, y: 0.62, r: 0.24, rgb: '139,92,246', sx: 0.007, sy: 0.005 },
       { x: 0.35, y: 0.6, r: 0.2, rgb: '62,232,255', sx: 0.005, sy: 0.006 },
-      { x: 0.7, y: 0.38, r: 0.22, rgb: '212,255,63', sx: 0.008, sy: 0.005 }
+      { x: 0.7, y: 0.38, r: 0.22, rgb: '212,175,55', sx: 0.008, sy: 0.005 }
     ];
 
     function resize() {
@@ -1193,7 +1193,7 @@
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
-      ctx.strokeStyle = 'rgba(212,255,63,' + Math.min(0.42, (a.alpha + b.alpha) / 2) + ')';
+      ctx.strokeStyle = 'rgba(212,175,55,' + Math.min(0.42, (a.alpha + b.alpha) / 2) + ')';
       ctx.stroke();
     }
 
@@ -1258,7 +1258,7 @@
           + Math.sin(nx * 7 + t) * 17 * Math.cos(ny * 4 - t * 0.7);
         if (i === 0) ctx.moveTo(nx * W, y); else ctx.lineTo(nx * W, y);
       }
-      ctx.strokeStyle = 'rgba(212,255,63,0.10)';
+      ctx.strokeStyle = 'rgba(212,175,55,0.10)';
       ctx.stroke();
     }
   }
@@ -2226,4 +2226,173 @@
       }, { passive: true });
     });
 
+  })();
+
+  /* ------------------------------------------------------------
+     CINEMATIC LAYER - liquid mercury field + ambient sound
+     ------------------------------------------------------------ */
+  (function initMercuryField() {
+    var canvas = document.getElementById('mercuryCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var w = 0, h = 0, dpr = 1, last = 0, raf = null;
+    var pointer = { x: .5, y: .5, tx: .5, ty: .5 };
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      w = canvas.clientWidth || window.innerWidth;
+      h = canvas.clientHeight || window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    var blobs = [
+      { x: .22, y: .26, r: .46, c: '212,175,55', a: .16, sx: .00006, sy: .00004, ph: 0 },
+      { x: .78, y: .20, r: .38, c: '120,220,255', a: .10, sx: .00005, sy: .00007, ph: 1.7 },
+      { x: .62, y: .72, r: .50, c: '150,120,255', a: .09, sx: .00004, sy: .00005, ph: 3.1 },
+      { x: .32, y: .82, r: .34, c: '247,233,187', a: .09, sx: .00007, sy: .00004, ph: 4.6 },
+      { x: .50, y: .50, r: .60, c: '212,175,55', a: .05, sx: .00003, sy: .00003, ph: 2.2 }
+    ];
+
+    function draw(t) {
+      pointer.x += (pointer.tx - pointer.x) * .045;
+      pointer.y += (pointer.ty - pointer.y) * .045;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      for (var i = 0; i < blobs.length; i++) {
+        var b = blobs[i];
+        var ox = Math.sin(t * b.sx + b.ph) * .10 + (pointer.x - .5) * .10;
+        var oy = Math.cos(t * b.sy + b.ph) * .10 + (pointer.y - .5) * .10;
+        var cx = (b.x + ox) * w, cy = (b.y + oy) * h, r = b.r * Math.max(w, h);
+        var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, 'rgba(' + b.c + ',' + b.a + ')');
+        g.addColorStop(.55, 'rgba(' + b.c + ',' + (b.a * .42).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(' + b.c + ',0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, 6.2832);
+        ctx.fill();
+      }
+    }
+
+    function loop(t) {
+      raf = window.requestAnimationFrame(loop);
+      if (t - last < 33) return;
+      last = t;
+      draw(t);
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', function (e) {
+      pointer.tx = e.clientX / Math.max(1, window.innerWidth);
+      pointer.ty = e.clientY / Math.max(1, window.innerHeight);
+    }, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { if (raf) window.cancelAnimationFrame(raf); raf = null; }
+      else if (!raf && !reduced) { raf = window.requestAnimationFrame(loop); }
+    });
+
+    resize();
+    if (reduced) { draw(0); return; }
+    raf = window.requestAnimationFrame(loop);
+  })();
+
+  (function initAmbientSound() {
+    var btn = document.getElementById('soundToggle');
+    var label = document.getElementById('soundLabel');
+    if (!btn) return;
+
+    var ctx = null, master = null, on = false;
+
+    function build() {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0;
+      master.connect(ctx.destination);
+
+      var pad = ctx.createGain();
+      pad.gain.value = .5;
+      var filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 520;
+      filter.Q.value = .7;
+      pad.connect(filter);
+      filter.connect(master);
+
+      [55, 82.41, 110, 164.81].forEach(function (f, i) {
+        var osc = ctx.createOscillator();
+        osc.type = i % 2 ? 'triangle' : 'sine';
+        osc.frequency.value = f;
+        var g = ctx.createGain();
+        g.gain.value = i ? .05 : .09;
+        osc.connect(g);
+        g.connect(pad);
+        osc.start();
+        if (i > 1) {
+          var lfo = ctx.createOscillator();
+          var lg = ctx.createGain();
+          lfo.frequency.value = .06 + i * .017;
+          lg.gain.value = f * .004;
+          lfo.connect(lg);
+          lg.connect(osc.frequency);
+          lfo.start();
+        }
+      });
+      return true;
+    }
+
+    function blip(freq, dur, vol) {
+      if (!ctx || !master || !on) return;
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(freq * .55, ctx.currentTime + dur);
+      g.gain.setValueAtTime(0, ctx.currentTime);
+      g.gain.linearRampToValueAtTime(vol, ctx.currentTime + .008);
+      g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + dur);
+      o.connect(g);
+      g.connect(master);
+      o.start();
+      o.stop(ctx.currentTime + dur + .02);
+    }
+
+    function set(next) {
+      if (next && !ctx && !build()) return;
+      on = next;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Disable ambient sound' : 'Enable ambient sound');
+      if (label) label.textContent = on ? 'SOUND ON' : 'SOUND OFF';
+      try { localStorage.setItem('pk-sound', on ? 'on' : 'off'); } catch (e) {}
+      if (ctx) {
+        if (on && ctx.state === 'suspended') ctx.resume();
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.linearRampToValueAtTime(on ? .055 : 0, ctx.currentTime + (on ? 1.2 : .45));
+      }
+      if (on) blip(880, .18, .04);
+    }
+
+    btn.addEventListener('click', function () { set(!on); });
+
+    document.addEventListener('pointerdown', function (e) {
+      if (!on) return;
+      var target = e.target.closest ? e.target.closest('a,button') : null;
+      if (!target || target === btn) return;
+      blip(520, .09, .022);
+    }, { passive: true });
+
+    try {
+      if (localStorage.getItem('pk-sound') === 'on') {
+        var once = function () {
+          window.removeEventListener('pointerdown', once);
+          set(true);
+        };
+        window.addEventListener('pointerdown', once);
+      }
+    } catch (e) {}
   })();
