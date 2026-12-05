@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1365 768" width="1365" height="768" role="img" aria-label="agent-receipt HTML receipt with hash chain">
+  <defs>
+    <linearGradient id="arbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0c0a"/>
+      <stop offset="0.55" stop-color="#10140e"/>
+      <stop offset="1" stop-color="#0a120c"/>
+    </linearGradient>
+    <radialGradient id="arglow" cx="0.8" cy="0.16" r="0.7">
+      <stop offset="0" stop-color="#d4ff3f" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#d4ff3f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="argrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" fill="none" stroke="#222a1c" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1365" height="768" fill="url(#arbg)"/>
+  <rect width="1365" height="768" fill="url(#argrid)" opacity="0.5"/>
+  <rect width="1365" height="768" fill="url(#arglow)"/>
+
+  <g font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">
+    <text x="110" y="108" fill="#8e9c82" font-size="19" letter-spacing="6">AGENT-RECEIPT</text>
+    <text x="110" y="158" fill="#eef2e6" font-size="34" letter-spacing="-1">tamper-evident trace receipts</text>
+
+    <!-- receipt panel -->
+    <g transform="translate(110 208)">
+      <rect width="760" height="448" rx="18" fill="#0c110b" stroke="#2a3624"/>
+      <rect x="22" y="20" width="116" height="30" rx="15" fill="#d4ff3f"/>
+      <text x="44" y="40" fill="#0a0c07" font-size="15" font-weight="700" letter-spacing="2">CHAINED</text>
+      <text x="640" y="40" fill="#7d8b71" font-size="15">SHA-256</text>
+
+      <text x="30" y="92" fill="#eef2e6" font-size="22" font-weight="700">Fix failing auth test</text>
+      <text x="30" y="120" fill="#7d8b71" font-size="14">9 events · 4 tools · 27.9s window</text>
+
+      <g transform="translate(30 150)" font-size="16">
+        <rect width="700" height="54" rx="9" fill="#101610" stroke="#232d1e"/>
+        <text x="16" y="33" fill="#d4ff3f">Read</text>
+        <text x="92" y="33" fill="#a9b6a0">src/server.js</text>
+        <text x="540" y="33" fill="#7ef7d8">OK</text>
+        <text x="636" y="33" fill="#55604c">09:00:01</text>
+
+        <g transform="translate(0 64)">
+          <rect width="700" height="54" rx="9" fill="#101610" stroke="#232d1e"/>
+          <text x="16" y="33" fill="#d4ff3f">Edit</text>
+          <text x="92" y="33" fill="#a9b6a0">src/server.js</text>
+          <text x="540" y="33" fill="#7ef7d8">OK</text>
+          <text x="636" y="33" fill="#55604c">09:00:07</text>
+        </g>
+
+        <g transform="translate(0 128)">
+          <rect width="700" height="54" rx="9" fill="#101610" stroke="#232d1e"/>
+          <text x="16" y="33" fill="#d4ff3f">Bash</text>
+          <text x="92" y="33" fill="#a9b6a0">npm test</text>
+          <text x="540" y="33" fill="#ffd166">WARN</text>
+          <text x="636" y="33" fill="#55604c">09:00:09</text>
+        </g>
+
+        <g transform="translate(0 192)">
+          <rect width="700" height="54" rx="9" fill="#101610" stroke="#232d1e"/>
+          <text x="16" y="33" fill="#d4ff3f">Bash</text>
+          <text x="92" y="33" fill="#a9b6a0">npm test</text>
+          <text x="540" y="33" fill="#ff8b7a">ERROR</text>
+          <text x="636" y="33" fill="#55604c">09:00:20</text>
+        </g>
+
+        <g transform="translate(0 256)">
+          <rect width="700" height="54" rx="9" fill="#101610" stroke="#232d1e"/>
+          <text x="16" y="33" fill="#d4ff3f">Bash</text>
+          <text x="92" y="33" fill="#a9b6a0">npm test</text>
+          <text x="540" y="33" fill="#7ef7d8">OK</text>
+          <text x="636" y="33" fill="#55604c">09:00:28</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- hash chain panel -->
+    <g transform="translate(920 216)" font-size="17" fill="#8e9c82">
+      <text y="0" fill="#d4ff3f" font-size="15" letter-spacing="4">HASH CHAIN</text>
+
+      <g transform="translate(0 42)">
+        <circle cx="7" cy="7" r="7" fill="#7ef7d8"/>
+        <line x1="7" y1="14" x2="7" y2="62" stroke="#32402a" stroke-width="2"/>
+        <text x="30" y="12" fill="#eef2e6">genesis</text>
+        <text x="30" y="34" fill="#5d6a54" font-size="12">0000…0000</text>
+
+        <g transform="translate(0 78)">
+          <circle cx="7" cy="7" r="7" fill="#d4ff3f"/>
+          <line x1="7" y1="14" x2="7" y2="62" stroke="#32402a" stroke-width="2"/>
+          <text x="30" y="12" fill="#eef2e6">event 01</text>
+          <text x="30" y="34" fill="#5d6a54" font-size="12">9f2c…a41d</text>
+        </g>
+
+        <g transform="translate(0 156)">
+          <circle cx="7" cy="7" r="7" fill="#d4ff3f"/>
+          <line x1="7" y1="14" x2="7" y2="62" stroke="#32402a" stroke-width="2"/>
+          <text x="30" y="12" fill="#eef2e6">event 02</text>
+          <text x="30" y="34" fill="#5d6a54" font-size="12">c7b8…e903</text>
+        </g>
+
+        <g transform="translate(0 234)">
+          <circle cx="7" cy="7" r="7" fill="#d4ff3f"/>
+          <line x1="7" y1="14" x2="7" y2="62" stroke="#32402a" stroke-width="2"/>
+          <text x="30" y="12" fill="#eef2e6">event 09</text>
+          <text x="30" y="34" fill="#5d6a54" font-size="12">1c4d…512c</text>
+        </g>
+      </g>
+
+      <rect x="0" y="340" width="330" height="104" rx="14" fill="#0c110b" stroke="#2a3624"/>
+      <text x="18" y="372" fill="#7d8b71" font-size="13" letter-spacing="2">ROOT HASH</text>
+      <text x="18" y="400" fill="#7ef7d8" font-size="15">1c4d6623…4867512c</text>
+      <text x="18" y="426" fill="#55604c" font-size="12">verify: PASS</text>
+    </g>
+
+    <g transform="translate(920 700)" font-size="15" fill="#5d6a54">
+      <text>node 18+ · zero deps · MIT</text>
+    </g>
+  </g>
+</svg>
