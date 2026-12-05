@@ -2008,3 +2008,203 @@
 
   boot();
 })();
+
+
+  /* ------------------------------------------------------------
+     TECH PULSE / LIVE INTEL
+     ------------------------------------------------------------ */
+  (function initTechPulse() {
+    var grid = document.getElementById('pulseGrid');
+    if (!grid) return;
+
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-pulse-tab]'));
+    var statusEl = document.getElementById('pulseStatus');
+    var updatedEl = document.getElementById('pulseUpdated');
+    var refreshBtn = document.getElementById('pulseRefresh');
+    var active = 'top';
+    var cache = {};
+
+    var QUERIES = {
+      top:    { label: 'TOP TECH',      q: 'technology startup software',                        tags: 'story' },
+      ai:     { label: 'AI / ML',       q: 'AI LLM machine learning open source model',          tags: 'story' },
+      cyber:  { label: 'CYBERSECURITY', q: 'cybersecurity breach malware ransomware infosec',     tags: 'story' },
+      hacking:{ label: 'HACKING / CVE', q: 'vulnerability exploit CVE zero-day hacking',         tags: 'story' },
+      oss:    { label: 'OPEN SOURCE',   q: 'open source developer tools programming github',      tags: 'story' }
+    };
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, function (c) {
+        return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+      });
+    }
+
+    function timeAgo(ts) {
+      var sec = Math.max(1, Math.floor((Date.now() / 1000) - ts));
+      if (sec < 3600) return Math.floor(sec / 60) + 'm ago';
+      if (sec < 86400) return Math.floor(sec / 3600) + 'h ago';
+      return Math.floor(sec / 86400) + 'd ago';
+    }
+
+    function domain(url) {
+      try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return 'news.ycombinator.com'; }
+    }
+
+    function skeleton() {
+      grid.innerHTML = Array.apply(null, Array(6)).map(function (_, i) {
+        return '<article class="pulsefeed__card is-loading" aria-hidden="true">' +
+          '<span class="pulsefeed__card-index">0' + (i + 1) + '</span>' +
+          '<div class="pulsefeed__card-top"><span class="pulsefeed__tag">loading</span><span class="pulsefeed__time">--</span></div>' +
+          '<h3 class="pulsefeed__title">Fetching live signal…</h3>' +
+          '<div class="pulsefeed__meta"><span>source</span><span>points</span></div>' +
+        '</article>';
+      }).join('');
+    }
+
+    function updateMetrics(items, label) {
+      var countEl = document.getElementById('pulseMetricCount');
+      var ptsEl = document.getElementById('pulseMetricPoints');
+      var hotEl = document.getElementById('pulseMetricHot');
+      var srcEl = document.getElementById('pulseMetricSource');
+      if (!items || !items.length) return;
+      var totalPts = items.reduce(function (n, it) { return n + (it.points || 0); }, 0);
+      var top = items.slice().sort(function (a, b) { return (b.points || 0) - (a.points || 0); })[0];
+      if (countEl) countEl.innerHTML = String(items.length) + '<small>LIVE</small>';
+      if (ptsEl) ptsEl.innerHTML = String(totalPts) + '<small>PTS</small>';
+      if (hotEl) hotEl.textContent = top && top.title ? (top.title.length > 28 ? top.title.slice(0, 28) + '…' : top.title) : '--';
+      if (srcEl) srcEl.textContent = label || 'TECH';
+    }
+
+    function render(items, label) {
+      if (!items || !items.length) {
+        grid.innerHTML = '<article class="pulsefeed__card"><h3 class="pulsefeed__title">No live items right now.</h3><p class="pulsefeed__note">Try refresh in a moment.</p></article>';
+        return;
+      }
+      grid.innerHTML = items.slice(0, 6).map(function (it, i) {
+        var url = it.url || ('https://news.ycombinator.com/item?id=' + it.objectID);
+        var host = domain(url);
+        var pts = (it.points || 0) + ' pts';
+        var comments = (it.num_comments || 0) + ' comments';
+        var hn = 'https://news.ycombinator.com/item?id=' + it.objectID;
+        return '<article class="pulsefeed__card is-new">' +
+          '<span class="pulsefeed__card-index">0' + (i + 1) + '</span>' +
+          '<div class="pulsefeed__card-top"><span class="pulsefeed__tag">' + esc(label) + '</span><span class="pulsefeed__time">' + esc(timeAgo(it.created_at_i || 0)) + '</span></div>' +
+          '<h3 class="pulsefeed__title"><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" data-cursor="READ">' + esc(it.title || 'Untitled') + '</a></h3>' +
+          '<div class="pulsefeed__meta">' +
+            '<span>' + esc(host) + '</span>' +
+            '<span>' + esc(pts) + '</span>' +
+            '<a href="' + esc(hn) + '" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">' + esc(comments) + ' ↗</a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+      updateMetrics(items.slice(0, 6), label);
+    }
+
+    function setStatus(text, isError) {
+      if (statusEl) {
+        statusEl.textContent = text;
+        statusEl.style.color = isError ? '#ff8b7a' : '';
+      }
+    }
+
+    async function load(tab, force) {
+      var cfg = QUERIES[tab] || QUERIES.top;
+      var now = Date.now();
+      if (!force && cache[tab] && (now - cache[tab].at) < 5 * 60 * 1000) {
+        render(cache[tab].items, cfg.label);
+        if (updatedEl) updatedEl.textContent = 'updated ' + timeAgo(Math.floor(cache[tab].at / 1000));
+        setStatus('LIVE', false);
+        return;
+      }
+      skeleton();
+      setStatus('UPDATING', false);
+      try {
+        var endpoint = 'https://hn.algolia.com/api/v1/search_by_date?query=' + encodeURIComponent(cfg.q) +
+          '&tags=' + encodeURIComponent(cfg.tags) + '&hitsPerPage=12';
+        var res = await fetch(endpoint, { headers: { 'Accept': 'application/json' } });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var data = await res.json();
+        var items = (data.hits || []).filter(function (h) { return h && h.title; });
+        cache[tab] = { at: Date.now(), items: items };
+        render(items, cfg.label);
+        if (updatedEl) updatedEl.textContent = 'updated just now';
+        setStatus('LIVE', false);
+      } catch (err) {
+        render([], cfg.label);
+        setStatus('OFFLINE', true);
+        if (updatedEl) updatedEl.textContent = 'could not fetch live feed';
+      }
+    }
+
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        active = btn.getAttribute('data-pulse-tab') || 'top';
+        tabs.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        load(active, false);
+      });
+    });
+
+    if (refreshBtn) refreshBtn.addEventListener('click', function () { load(active, true); });
+
+    load(active, false);
+    setInterval(function () { load(active, false); }, 5 * 60 * 1000);
+  })();
+
+  /* ------------------------------------------------------------
+     GLOBAL WORLD CLOCKS
+     ------------------------------------------------------------ */
+  (function initWorldClocks() {
+    var nodes = {
+      clockUTC: 'UTC',
+      clockIST: 'Asia/Kolkata',
+      clockPST: 'America/Los_Angeles',
+      clockLDN: 'Europe/London',
+      clockTKY: 'Asia/Tokyo'
+    };
+    var entries = Object.keys(nodes).map(function (id) { return { el: document.getElementById(id), tz: nodes[id] }; })
+      .filter(function (x) { return x.el; });
+    if (!entries.length) return;
+
+    function fmt(tz) {
+      try {
+        return new Intl.DateTimeFormat('en-GB', {
+          timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+        }).format(new Date());
+      } catch (e) {
+        return '--:--:--';
+      }
+    }
+
+    function tick() {
+      entries.forEach(function (x) { x.el.textContent = fmt(x.tz); });
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+
+  /* ------------------------------------------------------------
+     SCROLL PROGRESS BAR
+     ------------------------------------------------------------ */
+  (function initScrollProgress() {
+    var bar = document.getElementById('scrollProgressBar');
+    if (!bar) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var doc = document.documentElement;
+      var max = (doc.scrollHeight - window.innerHeight) || 1;
+      var p = Math.min(1, Math.max(0, window.scrollY / max));
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    }
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();

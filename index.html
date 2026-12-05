@@ -99,6 +99,7 @@
   </head>
 
   <body>
+    <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar" id="scrollProgressBar"></span></div>
     <!-- 01 · PRELOADER -->
     <div class="preloader" id="preloader" aria-hidden="true">
       <div class="preloader__top">
@@ -141,6 +142,7 @@
         <li><a href="#playground">Playground</a></li>
         <li><a href="#arcade">Arcade</a></li>
         <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#pulse">Pulse</a></li>
         <li><a href="#videos">Videos</a></li>
         <li><a href="#social">Social</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -728,20 +730,135 @@
               <span class="frame-tick bl" aria-hidden="true"></span><span class="frame-tick br" aria-hidden="true"></span>
       </section>
 
-      <!-- 09 · YOUTUBE / INLINE PLAYERS -->
+      <!-- 07 · TECH PULSE / LIVE INTEL -->
+      <section class="section pulsefeed" id="pulse">
+        <span class="frame-tick tl" aria-hidden="true"></span><span class="frame-tick tr" aria-hidden="true"></span>
+        <div class="container">
+          <div class="eyebrow-bar" data-reveal>
+            <p class="eyebrow-bar__left"><b>07</b><span class="eyebrow-bar__sep">/</span><span>Tech pulse</span></p>
+            <p class="eyebrow-bar__right">Live world intel · auto refresh</p>
+          </div>
+          <div class="section-head" data-reveal>
+            <span class="section-head__num">07 /</span>
+            <h2>WORLD <span class="txt-accent">TECH PULSE</span></h2>
+            <span class="section-head__line"></span>
+          </div>
+          <p class="section-sub" data-fade>Live, auto-updating tech and cybersecurity signals from trusted public sources. No fake numbers — just real headlines, refreshed.</p>
+
+          <div class="pulsefeed__controls" data-fade>
+            <div class="pulsefeed__tabs" role="tablist" aria-label="Tech pulse filters">
+              <button class="pulsefeed__tab active" role="tab" aria-selected="true" data-pulse-tab="top">TOP TECH</button>
+              <button class="pulsefeed__tab" role="tab" aria-selected="false" data-pulse-tab="ai">AI / ML</button>
+              <button class="pulsefeed__tab" role="tab" aria-selected="false" data-pulse-tab="cyber">CYBERSECURITY</button>
+              <button class="pulsefeed__tab" role="tab" aria-selected="false" data-pulse-tab="hacking">HACKING / CVE</button>
+              <button class="pulsefeed__tab" role="tab" aria-selected="false" data-pulse-tab="oss">OPEN SOURCE</button>
+            </div>
+            <div class="pulsefeed__status">
+              <span class="pulsefeed__live"><span class="pulse"></span><b id="pulseStatus">LIVE</b></span>
+              <span class="pulsefeed__updated" id="pulseUpdated">updating…</span>
+              <button class="pulsefeed__refresh magnetic" id="pulseRefresh" type="button" data-cursor="REFRESH" aria-label="Refresh tech pulse">REFRESH ↻</button>
+            </div>
+          </div>
+
+          <div class="pulsefeed__ticker" aria-hidden="true" data-fade>
+            <div class="pulsefeed__ticker-track">
+              <span>AI MODELS</span><span class="pulsefeed__ticker-dot"></span>
+              <span>OPEN SOURCE</span><span class="pulsefeed__ticker-dot"></span>
+              <span>CYBERSECURITY</span><span class="pulsefeed__ticker-dot"></span>
+              <span>CVE WATCH</span><span class="pulsefeed__ticker-dot"></span>
+              <span>DEV TOOLS</span><span class="pulsefeed__ticker-dot"></span>
+              <span>CLOUD</span><span class="pulsefeed__ticker-dot"></span>
+              <span>LLM</span><span class="pulsefeed__ticker-dot"></span>
+              <span>RUST</span><span class="pulsefeed__ticker-dot"></span>
+              <span>WEB</span><span class="pulsefeed__ticker-dot"></span>
+              <span>STARTUPS</span><span class="pulsefeed__ticker-dot"></span>
+              <span>AI MODELS</span><span class="pulsefeed__ticker-dot"></span>
+              <span>OPEN SOURCE</span><span class="pulsefeed__ticker-dot"></span>
+              <span>CYBERSECURITY</span><span class="pulsefeed__ticker-dot"></span>
+              <span>CVE WATCH</span><span class="pulsefeed__ticker-dot"></span>
+              <span>DEV TOOLS</span><span class="pulsefeed__ticker-dot"></span>
+              <span>CLOUD</span><span class="pulsefeed__ticker-dot"></span>
+              <span>LLM</span><span class="pulsefeed__ticker-dot"></span>
+              <span>RUST</span><span class="pulsefeed__ticker-dot"></span>
+              <span>WEB</span><span class="pulsefeed__ticker-dot"></span>
+              <span>STARTUPS</span><span class="pulsefeed__ticker-dot"></span>
+            </div>
+          </div>
+
+          <div class="pulsefeed__metrics" data-fade aria-label="Live signal summary">
+            <div class="pulsefeed__metric">
+              <span class="pulsefeed__metric-label">// SIGNALS</span>
+              <span class="pulsefeed__metric-value" id="pulseMetricCount">--<small>LIVE</small></span>
+              <span class="pulsefeed__metric-sub">stories in current feed</span>
+            </div>
+            <div class="pulsefeed__metric">
+              <span class="pulsefeed__metric-label">// TOTAL POINTS</span>
+              <span class="pulsefeed__metric-value" id="pulseMetricPoints">--<small>PTS</small></span>
+              <span class="pulsefeed__metric-sub">community attention score</span>
+            </div>
+            <div class="pulsefeed__metric">
+              <span class="pulsefeed__metric-label">// HOTTEST</span>
+              <span class="pulsefeed__metric-value" id="pulseMetricHot" style="font-size:16px;line-height:1.25;letter-spacing:-.01em;">loading?</span>
+              <span class="pulsefeed__metric-sub">top signal right now</span>
+            </div>
+            <div class="pulsefeed__metric">
+              <span class="pulsefeed__metric-label">// MODE</span>
+              <span class="pulsefeed__metric-value" id="pulseMetricSource">TOP TECH</span>
+              <span class="pulsefeed__metric-sub">auto-refresh / 5 min</span>
+            </div>
+          </div>
+
+          <div class="pulsefeed__layout">
+            <div class="pulsefeed__main">
+              <div class="pulsefeed__grid" id="pulseGrid" aria-live="polite"></div>
+              <p class="pulsefeed__note">Sources: Hacker News / Algolia public API. Links open the original story. Auto-refreshes every 5 minutes.</p>
+            </div>
+            <aside class="pulsefeed__side" data-fade>
+              <div class="signal-card">
+                <div class="signal-card__head"><span class="card__label">// GLOBAL CLOCK</span><span class="signal-card__dot"></span></div>
+                <div class="world-clock">
+                  <div class="world-clock__row"><span>UTC</span><b id="clockUTC">--:--:--</b></div>
+                  <div class="world-clock__row"><span>IST</span><b id="clockIST">--:--:--</b></div>
+                  <div class="world-clock__row"><span>PST (SF)</span><b id="clockPST">--:--:--</b></div>
+                  <div class="world-clock__row"><span>LONDON</span><b id="clockLDN">--:--:--</b></div>
+                  <div class="world-clock__row"><span>TOKYO</span><b id="clockTKY">--:--:--</b></div>
+                </div>
+              </div>
+              <div class="signal-card">
+                <div class="signal-card__head"><span class="card__label">// QUICK INTEL</span><span class="signal-card__dot"></span></div>
+                <div class="intel-list">
+                  <a class="intel-link" href="https://news.ycombinator.com/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span>HN Front Page</span><i>↗</i></a>
+                  <a class="intel-link" href="https://github.com/trending" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span>GitHub Trending</span><i>↗</i></a>
+                  <a class="intel-link" href="https://www.cve.org/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span>CVE.org</span><i>↗</i></a>
+                  <a class="intel-link" href="https://thehackernews.com/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span>The Hacker News</span><i>↗</i></a>
+                  <a class="intel-link" href="https://www.bleepingcomputer.com/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span>BleepingComputer</span><i>↗</i></a>
+                  <a class="intel-link" href="https://arstechnica.com/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span>Ars Technica</span><i>↗</i></a>
+                </div>
+              </div>
+              <div class="signal-card signal-card--accent">
+                <div class="signal-card__head"><span class="card__label">// BUILDER MODE</span></div>
+                <p class="signal-card__copy">I track AI, dev tools and security — then build useful stuff in public.</p>
+                <a class="btn btn--ghost signal-card__btn magnetic" href="https://github.com/priyanshkk" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB">SEE MY BUILDS ↗</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+        <span class="frame-tick bl" aria-hidden="true"></span><span class="frame-tick br" aria-hidden="true"></span>
+      </section>
+
+      <!-- 08 · YOUTUBE / INLINE PLAYERS -->
       <section class="section videos" id="videos">
         <span class="frame-tick tl" aria-hidden="true"></span><span class="frame-tick tr" aria-hidden="true"></span>
         <div class="container">
           <div class="eyebrow-bar" data-reveal>
-            <p class="eyebrow-bar__left"><b>07</b><span class="eyebrow-bar__sep">/</span><span>Channel</span></p>
+            <p class="eyebrow-bar__left"><b>08</b><span class="eyebrow-bar__sep">/</span><span>Channel</span></p>
             <p class="eyebrow-bar__right">@priyanshu.kk.3</p>
           </div>
           <div class="section-head" data-reveal>
-            <span class="section-head__num">07 /</span>
+            <span class="section-head__num">08 /</span>
             <h2>FROM THE <span class="txt-accent">CHANNEL</span></h2>
             <span class="section-head__line"></span>
           </div>
-          <p class="section-sub" data-fade>
             Latest drops from <strong>@priyanshu.kk.3</strong> — play right here, no jump, no autoplay.
           </p>
 
@@ -818,11 +935,11 @@
         <span class="frame-tick tl" aria-hidden="true"></span><span class="frame-tick tr" aria-hidden="true"></span>
         <div class="container">
           <div class="eyebrow-bar" data-reveal>
-            <p class="eyebrow-bar__left"><b>08</b><span class="eyebrow-bar__sep">/</span><span>Elsewhere</span></p>
-            <p class="eyebrow-bar__right">Direct links ? no extra clicks</p>
+            <p class="eyebrow-bar__left"><b>09</b><span class="eyebrow-bar__sep">/</span><span>Elsewhere</span></p>
+            <p class="eyebrow-bar__right">Direct links · no extra clicks</p>
           </div>
           <div class="section-head" data-reveal>
-            <span class="section-head__num">08 /</span>
+            <span class="section-head__num">09 /</span>
             <h2>FIND ME <span class="txt-accent">DIRECTLY</span></h2>
             <span class="section-head__line"></span>
           </div>
@@ -871,8 +988,8 @@
         <span class="frame-tick tl" aria-hidden="true"></span><span class="frame-tick tr" aria-hidden="true"></span>
         <div class="container contact__inner">
           <div class="eyebrow-bar" data-reveal>
-            <p class="eyebrow-bar__left"><b>09</b><span class="eyebrow-bar__sep">/</span><span>Contact</span></p>
-            <p class="eyebrow-bar__right">Open channel ? replies fast</p>
+            <p class="eyebrow-bar__left"><b>10</b><span class="eyebrow-bar__sep">/</span><span>Contact</span></p>
+            <p class="eyebrow-bar__right">Open channel · replies fast</p>
           </div>
           <p class="kicker" data-fade><span class="pulse"></span> OPEN CHANNEL</p>
           <h2 class="contact__title" data-reveal>
