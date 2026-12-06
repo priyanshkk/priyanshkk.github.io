@@ -279,12 +279,75 @@
             </div>
           </div>
 
-            <div class="solar__foot">
-              <div class="solar__legend">
-                <span><i class="solar__hint-dot"></i> CLICK A WORLD</span>
-                <span>USE <kbd>←</kbd><kbd>→</kbd> AFTER FOCUS</span>
+        </div>
+      </header>
+
+      <!-- 11 - SOLAR EXPLORER / ORBIT (cinematic interactive chapter) -->
+      <section class="section orbit" id="orbit">
+        <span class="frame-tick tl" aria-hidden="true"></span><span class="frame-tick tr" aria-hidden="true"></span>
+        <div class="container">
+          <div class="eyebrow-bar" data-reveal>
+            <p class="eyebrow-bar__left"><b>11</b><span class="eyebrow-bar__sep">/</span><span>Orbit</span></p>
+            <p class="eyebrow-bar__right">A cinematic system you can steer</p>
+          </div>
+          <div class="section-head" data-reveal>
+            <span class="section-head__num">11 /</span>
+            <h2>SOLAR <span class="txt-accent">EXPLORER</span></h2>
+            <p class="section-head__note">A small interactive chapter - pick a world, read real numbers, feel the motion. Built pure CSS, no fake data.</p>
+            <span class="section-head__line"></span>
+          </div>
+
+          <div class="solar" data-reveal>
+            <div class="solar__stage glass-3d">
+              <input class="solar__radio" type="radio" name="orbit-world" id="orbit-mercury">
+              <input class="solar__radio" type="radio" name="orbit-world" id="orbit-venus">
+              <input class="solar__radio" type="radio" name="orbit-world" id="orbit-earth" checked>
+              <input class="solar__radio" type="radio" name="orbit-world" id="orbit-mars">
+              <input class="solar__radio" type="radio" name="orbit-world" id="orbit-jupiter">
+              <input class="solar__radio" type="radio" name="orbit-world" id="orbit-saturn">
+              <input class="solar__radio" type="radio" name="orbit-world" id="orbit-uranus">
+              <input class="solar__radio" type="radio" name="orbit-world" id="orbit-neptune">
+
+              <div class="solar__visual" aria-hidden="true">
+                <div class="solar__ring solar__ring--a"></div>
+                <div class="solar__ring solar__ring--b"></div>
+                <div class="solar__ring solar__ring--c"></div>
+                <div class="solar__core">
+                  <div class="solar__planet solar__planet--mercury"></div>
+                  <div class="solar__planet solar__planet--venus"></div>
+                  <div class="solar__planet solar__planet--earth"><span class="solar__moon"></span></div>
+                  <div class="solar__planet solar__planet--mars"></div>
+                  <div class="solar__planet solar__planet--jupiter"></div>
+                  <div class="solar__planet solar__planet--saturn"><i></i></div>
+                  <div class="solar__planet solar__planet--uranus"></div>
+                  <div class="solar__planet solar__planet--neptune"></div>
+                </div>
               </div>
-              <label class="solar__pause" for="orbit-pause"><span class="solar__pause-track"><i></i></span> PAUSE MOTION</label>
+
+              <div class="solar__panel">
+                <p class="solar__eyebrow">LIVE ORRERY / MANUAL CONTROL</p>
+                <div class="solar__readout">
+                  <article class="solar__card" data-world="mercury"><p class="solar__name">MERCURY</p><h3>The swift inner world</h3><p class="solar__copy">Smallest planet, closest to the Sun. A year here is just 88 Earth days.</p><div class="solar__stats"><div><b>88d</b><span>ORBIT</span></div><div><b>4,879</b><span>KM DIA</span></div><div><b>0</b><span>MOONS</span></div></div></article>
+                  <article class="solar__card" data-world="venus"><p class="solar__name">VENUS</p><h3>The veiled furnace</h3><p class="solar__copy">Hottest planet by surface temperature, wrapped in thick reflective clouds.</p><div class="solar__stats"><div><b>225d</b><span>ORBIT</span></div><div><b>12,104</b><span>KM DIA</span></div><div><b>0</b><span>MOONS</span></div></div></article>
+                  <article class="solar__card" data-world="earth"><p class="solar__name">EARTH</p><h3>The living baseline</h3><p class="solar__copy">Our home world - liquid water, one moon, and the reference for every other stat.</p><div class="solar__stats"><div><b>365d</b><span>ORBIT</span></div><div><b>12,756</b><span>KM DIA</span></div><div><b>1</b><span>MOON</span></div></div></article>
+                  <article class="solar__card" data-world="mars"><p class="solar__name">MARS</p><h3>The red frontier</h3><p class="solar__copy">A cold desert world with the tallest volcano and the deepest canyon known.</p><div class="solar__stats"><div><b>687d</b><span>ORBIT</span></div><div><b>6,792</b><span>KM DIA</span></div><div><b>2</b><span>MOONS</span></div></div></article>
+                  <article class="solar__card" data-world="jupiter"><p class="solar__name">JUPITER</p><h3>The giant guardian</h3><p class="solar__copy">The largest planet - a gas giant with a centuries-old storm bigger than Earth.</p><div class="solar__stats"><div><b>11.9y</b><span>ORBIT</span></div><div><b>142,984</b><span>KM DIA</span></div><div><b>95</b><span>MOONS</span></div></div></article>
+                  <article class="solar__card" data-world="saturn"><p class="solar__name">SATURN</p><h3>The ringed icon</h3><p class="solar__copy">Famous for its icy rings, with a density so low it would float in water.</p><div class="solar__stats"><div><b>29.5y</b><span>ORBIT</span></div><div><b>120,536</b><span>KM DIA</span></div><div><b>146</b><span>MOONS</span></div></div></article>
+                  <article class="solar__card" data-world="uranus"><p class="solar__name">URANUS</p><h3>The tilted ice giant</h3><p class="solar__copy">An ice giant that rotates on its side, giving it extreme seasons.</p><div class="solar__stats"><div><b>84y</b><span>ORBIT</span></div><div><b>51,118</b><span>KM DIA</span></div><div><b>28</b><span>MOONS</span></div></div></article>
+                  <article class="solar__card" data-world="neptune"><p class="solar__name">NEPTUNE</p><h3>The deep blue wind</h3><p class="solar__copy">The farthest planet, with the fastest winds measured in the Solar System.</p><div class="solar__stats"><div><b>165y</b><span>ORBIT</span></div><div><b>49,528</b><span>KM DIA</span></div><div><b>16</b><span>MOONS</span></div></div></article>
+                </div>
+
+                <div class="solar__picker" aria-label="Choose a planet">
+                  <label class="solar__pick" for="orbit-mercury"><span class="solar__dot" style="--c:#b1b1b1"></span><span>Mercury</span></label>
+                  <label class="solar__pick" for="orbit-venus"><span class="solar__dot" style="--c:#e7c46a"></span><span>Venus</span></label>
+                  <label class="solar__pick" for="orbit-earth"><span class="solar__dot" style="--c:#6db7ff"></span><span>Earth</span></label>
+                  <label class="solar__pick" for="orbit-mars"><span class="solar__dot" style="--c:#ff7a5c"></span><span>Mars</span></label>
+                  <label class="solar__pick" for="orbit-jupiter"><span class="solar__dot" style="--c:#d9b07a"></span><span>Jupiter</span></label>
+                  <label class="solar__pick" for="orbit-saturn"><span class="solar__dot" style="--c:#ead39a"></span><span>Saturn</span></label>
+                  <label class="solar__pick" for="orbit-uranus"><span class="solar__dot" style="--c:#9de7e5"></span><span>Uranus</span></label>
+                  <label class="solar__pick" for="orbit-neptune"><span class="solar__dot" style="--c:#6f93ff"></span><span>Neptune</span></label>
+                </div>
+              </div>
             </div>
           </div>
         </div>
