@@ -597,11 +597,19 @@
         mx = (e.clientX / window.innerWidth - 0.5) * 2;
         my = (e.clientY / window.innerHeight - 0.5) * 2;
       }, { passive: true });
+      const chapterEl = document.getElementById('heroChapter');
+      const chapterBar = document.getElementById('heroChapterBar');
+      const chapters = ['CH.01 THE FORGE', 'CH.02 RED MOON', 'CH.03 EMBER DRIFT', 'CH.04 INTO THE FOG'];
       function measureScroll() {
         const rect = wrap.getBoundingClientRect();
         const total = rect.height + window.innerHeight;
         const passed = window.innerHeight - rect.top;
         targetScroll = Math.min(1, Math.max(0, passed / total));
+        if (chapterEl) {
+          const idx = Math.min(chapters.length - 1, Math.floor(targetScroll * chapters.length));
+          const next = chapters[idx] + '  ·  ' + Math.round(targetScroll * 100) + '%';
+          if (chapterEl.textContent !== next) chapterEl.textContent = next;
+        }
       }
       window.addEventListener('scroll', measureScroll, { passive: true });
       measureScroll();

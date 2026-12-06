@@ -684,6 +684,7 @@ body.three-ready .orb-fallback { display: none; }
 
 .hud--top { top: 6%; }
 .hud--bottom { bottom: 6%; }
+#heroChapter{ color: var(--acid); letter-spacing:.12em; transition: opacity .3s ease; }
 .hud i { display: block; width: 30px; height: 1px; background: var(--line-bright); }
 .hud i:first-child { margin-right: 12px; }
 
@@ -4099,3 +4100,19 @@ html[data-theme="light"] body::after{ opacity:.025; mix-blend-mode:multiply; }
 [data-theme="light"] .txt-accent {
   background-image: linear-gradient(100deg, #8a6a12 0%, #b8901f 40%, #8a6a12 100%);
 }
+
+/* CINEMATIC CHAPTER HUD */
+.hero__chapter-bar{
+  position:absolute; left:6%; right:6%; bottom:12%; height:2px; z-index:5;
+  background:rgba(255,255,255,.08); overflow:hidden; border-radius:2px;
+}
+.hero__chapter-bar span{
+  display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--acid),#ff6a54);
+  box-shadow:0 0 14px rgba(212,175,55,.55); transition:width .25s linear;
+}
+.hero__chapter-label{
+  position:absolute; left:6%; bottom:13.6%; z-index:5;
+  font:700 9px/1 var(--mono); letter-spacing:.24em; color:rgba(255,255,255,.45); text-transform:uppercase;
+}
+[data-theme="light"] .hero__chapter-bar{ background:rgba(16,18,8,.12); }
+[data-theme="light"] .hero__chapter-label{ color:rgba(16,18,8,.5); }
