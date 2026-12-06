@@ -454,7 +454,8 @@
       scene.add(world);
 
       // Lights: warm key + red moon rim + cool fill
-      scene.add(new THREE.AmbientLight(0x8a7a66, 0.45));
+      const ambient = new THREE.AmbientLight(0x8a7a66, 0.45);
+      scene.add(ambient);
       const key = new THREE.DirectionalLight(0xffe2a8, 1.1);
       key.position.set(2.5, 3.5, 4);
       scene.add(key);
@@ -508,9 +509,12 @@
         mesh.position.set(0, yBase, z);
         return mesh;
       }
-      world.add(makeMountains(-10, 0x1a1012, 0.95, 1.0, -2.2));
-      world.add(makeMountains(-6, 0x120c0d, 0.98, 0.75, -2.6));
-      world.add(makeMountains(-2.5, 0x0a0808, 1, 0.45, -2.9));
+      const mountains = [
+        makeMountains(-10, 0x1a1012, 0.95, 1.0, -2.2),
+        makeMountains(-6, 0x120c0d, 0.98, 0.75, -2.6),
+        makeMountains(-2.5, 0x0a0808, 1, 0.45, -2.9)
+      ];
+      mountains.forEach((m) => world.add(m));
 
       // Ground fog plane
       const ground = new THREE.Mesh(
@@ -590,6 +594,50 @@
         blending: THREE.AdditiveBlending, depthWrite: false
       }));
       world.add(stars);
+
+      // 3D mood presets (inspired by cinematic template moods; code-only, no copied assets)
+      const HERO_PRESETS = {
+        forge:  { fog:0x050505, fogD:0.055, amb:[0x8a7a66,0.45], key:[0xffe2a8,1.1], moonL:[0xff4a3a,2.4], fill:[0x6fd6ff,0.55], moon:0xff6a54, moonEm:0xff2d1f, moonEmI:1.35, halo:0xff5a42, haloO:0.12, shell:0xd4af37, shellO:0.34, core:0x8b5cf6, coreEm:0x4a2f8a, coreEmI:0.9, ringA:0xd4af37, ringAO:0.38, ringB:0xff6a54, ringBO:0.22, dust:0xffc88a, dustO:0.75, stars:0xfff4dd, starsO:0.55, ground:0x0c0908, aura:0xffb06a, mts:[0x1a1012,0x120c0d,0x0a0808] },
+        violet: { fog:0x05040a, fogD:0.048, amb:[0x7a6a9a,0.42], key:[0xdcc8ff,1.0], moonL:[0x8b5cf6,2.2], fill:[0x3ee8ff,0.72], moon:0xa78bfa, moonEm:0x6d28d9, moonEmI:1.55, halo:0x8b5cf6, haloO:0.14, shell:0x7cf7ff, shellO:0.36, core:0xc084fc, coreEm:0x5b21b6, coreEmI:1.0, ringA:0x7cf7ff, ringAO:0.34, ringB:0x8b5cf6, ringBO:0.24, dust:0xc4b5fd, dustO:0.72, stars:0xe9ddff, starsO:0.7, ground:0x080612, aura:0x8b5cf6, mts:[0x171026,0x100a1a,0x08050d] },
+        bronze: { fog:0x080604, fogD:0.062, amb:[0x9a7a5a,0.52], key:[0xffd59a,1.15], moonL:[0xff7a3a,2.5], fill:[0xffc36a,0.35], moon:0xff8a54, moonEm:0xff4a1f, moonEmI:1.2, halo:0xffa45a, haloO:0.13, shell:0xd4a04a, shellO:0.34, core:0xcd7f32, coreEm:0x7a3f12, coreEmI:0.95, ringA:0xe0b068, ringAO:0.36, ringB:0xff8a54, ringBO:0.22, dust:0xffc27a, dustO:0.78, stars:0xffefcf, starsO:0.5, ground:0x120c07, aura:0xffb06a, mts:[0x20140d,0x160e09,0x0c0805] },
+        studio: { fog:0x0a0c10, fogD:0.042, amb:[0x9aa3ad,0.55], key:[0xf5f7ff,1.0], moonL:[0xcfd8e3,1.55], fill:[0x7dd3fc,0.5], moon:0xd7dde5, moonEm:0x9aa6b2, moonEmI:0.65, halo:0xd7dde5, haloO:0.1, shell:0xf0e7cf, shellO:0.28, core:0xaeb7c4, coreEm:0x5a6572, coreEmI:0.8, ringA:0xe8dcc2, ringAO:0.3, ringB:0x9fb3c8, ringBO:0.2, dust:0xdbe4ef, dustO:0.55, stars:0xffffff, starsO:0.75, ground:0x0b0d10, aura:0xdce6f2, mts:[0x161a20,0x101318,0x090b0f] }
+      };
+
+      function applyHeroPreset(name, save) {
+        const p = HERO_PRESETS[name] || HERO_PRESETS.forge;
+        scene.fog.color.setHex(p.fog);
+        scene.fog.density = p.fogD;
+        ambient.color.setHex(p.amb[0]); ambient.intensity = p.amb[1];
+        key.color.setHex(p.key[0]); key.intensity = p.key[1];
+        moonLight.color.setHex(p.moonL[0]); moonLight.intensity = p.moonL[1];
+        fill.color.setHex(p.fill[0]); fill.intensity = p.fill[1];
+        moon.material.color.setHex(p.moon); moon.material.emissive.setHex(p.moonEm); moon.material.emissiveIntensity = p.moonEmI;
+        moonHalo.material.color.setHex(p.halo); moonHalo.material.opacity = p.haloO;
+        shell.material.color.setHex(p.shell); shell.material.opacity = p.shellO;
+        core.material.color.setHex(p.core); core.material.emissive.setHex(p.coreEm); core.material.emissiveIntensity = p.coreEmI;
+        ringA.material.color.setHex(p.ringA); ringA.material.opacity = p.ringAO;
+        ringB.material.color.setHex(p.ringB); ringB.material.opacity = p.ringBO;
+        dust.material.color.setHex(p.dust); dust.material.opacity = p.dustO;
+        stars.material.color.setHex(p.stars); stars.material.opacity = p.starsO;
+        ground.material.color.setHex(p.ground);
+        relic.children.forEach((c) => { if (c.geometry && c.geometry.type === 'SphereGeometry' && c.material && c.material.blending === THREE.AdditiveBlending && c !== dust) c.material.color.setHex(p.aura); });
+        mountains.forEach((m, i) => { if (p.mts[i]) m.material.color.setHex(p.mts[i]); });
+        document.querySelectorAll('[data-hero-preset]').forEach((btn) => {
+          const on = btn.getAttribute('data-hero-preset') === name;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        wrap.dataset.heroPreset = name;
+        if (save) { try { localStorage.setItem('pk-hero-preset', name); } catch (e) {} }
+      }
+
+      let savedPreset = 'forge';
+      try { savedPreset = localStorage.getItem('pk-hero-preset') || 'forge'; } catch (e) {}
+      if (!HERO_PRESETS[savedPreset]) savedPreset = 'forge';
+      applyHeroPreset(savedPreset, false);
+      document.querySelectorAll('[data-hero-preset]').forEach((btn) => {
+        btn.addEventListener('click', function () { applyHeroPreset(btn.getAttribute('data-hero-preset') || 'forge', true); });
+      });
 
       // Interaction + scroll parallax
       let mx = 0, my = 0, targetScroll = 0, scrollP = 0;
