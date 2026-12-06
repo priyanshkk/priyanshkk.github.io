@@ -14,7 +14,7 @@
   background:
     radial-gradient(circle at 18% 22%, rgba(139, 92, 246, 0.16), transparent 42%),
     radial-gradient(circle at 84% 36%, rgba(62, 232, 255, 0.12), transparent 44%),
-    radial-gradient(circle at 50% 92%, rgba(212, 255, 63, 0.08), transparent 46%);
+    radial-gradient(circle at 50% 92%, rgba(212, 175, 55, 0.08), transparent 46%);
 }
 
 .arcade::after {
@@ -105,7 +105,7 @@
 .arcade__tab:hover,
 .arcade__tab:focus-visible {
   color: var(--acid);
-  background: rgba(212, 255, 63, 0.06);
+  background: rgba(212, 175, 55, 0.06);
   outline: none;
 }
 
@@ -192,7 +192,7 @@
 
 .arcade__restart:hover,
 .arcade__restart:focus-visible {
-  box-shadow: 0 0 26px rgba(212, 255, 63, 0.4);
+  box-shadow: 0 0 26px rgba(212, 175, 55, 0.4);
   outline: none;
 }
 
@@ -256,7 +256,7 @@
 
 .memory-card.is-matched {
   border-color: var(--acid);
-  box-shadow: 0 0 26px rgba(212, 255, 63, 0.2);
+  box-shadow: 0 0 26px rgba(212, 175, 55, 0.2);
 }
 
 /* Slide puzzle */
@@ -294,12 +294,12 @@
 .slide-grid button:hover {
   transform: translateY(-2px);
   border-color: var(--acid);
-  box-shadow: 0 0 22px rgba(212, 255, 63, 0.16);
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.16);
 }
 
 .slide-blank {
   border: 1px dashed var(--line);
-  background: rgba(212, 255, 63, 0.055);
+  background: rgba(212, 175, 55, 0.055);
 }
 
 .slide-side h4 {
@@ -363,10 +363,10 @@
 
 .type-input-wrap input:focus {
   border-color: var(--acid);
-  box-shadow: 0 0 0 3px rgba(212, 255, 63, 0.12);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
 }
 
-.type-input-wrap input.is-correct { border-color: var(--acid); background: rgba(212, 255, 63, 0.1); }
+.type-input-wrap input.is-correct { border-color: var(--acid); background: rgba(212, 175, 55, 0.1); }
 .type-input-wrap input.is-wrong { border-color: #ff6b6b; background: rgba(255, 107, 107, 0.1); }
 
 .type-meta {
@@ -423,7 +423,7 @@
 
 .quiz-options button.is-correct {
   border-color: var(--acid);
-  background: rgba(212, 255, 63, 0.12);
+  background: rgba(212, 175, 55, 0.12);
 }
 
 .quiz-options button.is-wrong {
@@ -462,7 +462,7 @@
   transform: scale(1.04);
   border-color: var(--acid);
   background: var(--acid);
-  box-shadow: 0 0 44px rgba(212, 255, 63, 0.38);
+  box-shadow: 0 0 44px rgba(212, 175, 55, 0.38);
 }
 
 .reflex-status {
@@ -490,7 +490,7 @@
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   text-align: center;
-  box-shadow: 0 0 70px rgba(212, 255, 63, 0.2), 0 40px 90px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 70px rgba(212, 175, 55, 0.2), 0 40px 90px rgba(0, 0, 0, 0.6);
   transform: translate(-50%, -50%);
 }
 
@@ -578,7 +578,7 @@
 .badge-chip.is-unlocked {
   border-color: var(--acid);
   color: var(--acid);
-  box-shadow: 0 0 20px rgba(212, 255, 63, 0.16);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.16);
 }
 
 @media (max-width: 760px) {

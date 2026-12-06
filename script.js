@@ -445,104 +445,166 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.35 : 1.8));
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-      camera.position.set(0, 0, 6.6);
+      scene.fog = new THREE.FogExp2(0x050505, 0.055);
 
-      const group = new THREE.Group();
-      scene.add(group);
+      const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 80);
+      camera.position.set(0, 0.9, 7.2);
 
-      // Outer wireframe shell
-      const shell = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.58, 1),
-        new THREE.MeshBasicMaterial({ color: 0xd4af37, wireframe: true, transparent: true, opacity: 0.32 })
-      );
-      group.add(shell);
+      const world = new THREE.Group();
+      scene.add(world);
 
-      // Inner crystalline core
-      const core = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.02, 0),
-        new THREE.MeshBasicMaterial({ color: 0x8b5cf6, wireframe: true, transparent: true, opacity: 0.5 })
-      );
-      group.add(core);
+      // Lights: warm key + red moon rim + cool fill
+      scene.add(new THREE.AmbientLight(0x8a7a66, 0.45));
+      const key = new THREE.DirectionalLight(0xffe2a8, 1.1);
+      key.position.set(2.5, 3.5, 4);
+      scene.add(key);
+      const moonLight = new THREE.PointLight(0xff4a3a, 2.4, 30);
+      moonLight.position.set(-3.8, 3.2, -6);
+      scene.add(moonLight);
+      const fill = new THREE.PointLight(0x6fd6ff, 0.55, 20);
+      fill.position.set(4, -1, 3);
+      scene.add(fill);
 
-      // Soft additive glow
-      group.add(new THREE.Mesh(
+      // Red moon
+      const moon = new THREE.Mesh(
         new THREE.SphereGeometry(0.92, 32, 32),
-        new THREE.MeshBasicMaterial({
-          color: 0x8b5cf6, transparent: true, opacity: 0.08,
-          blending: THREE.AdditiveBlending, depthWrite: false
+        new THREE.MeshStandardMaterial({
+          color: 0xff6a54, emissive: 0xff2d1f, emissiveIntensity: 1.35,
+          roughness: 0.55, metalness: 0.1
         })
+      );
+      moon.position.set(-3.6, 3.1, -8.5);
+      world.add(moon);
+      const moonHalo = new THREE.Mesh(
+        new THREE.RingGeometry(1.1, 1.75, 64),
+        new THREE.MeshBasicMaterial({ color: 0xff5a42, transparent: true, opacity: 0.12, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      moonHalo.position.copy(moon.position);
+      moonHalo.position.z += 0.05;
+      world.add(moonHalo);
+
+      // Procedural mountains (no assets)
+      function makeMountains(z, color, opacity, hScale, yBase) {
+        const geo = new THREE.PlaneGeometry(30, 10, 90, 26);
+        const pos = geo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const y = pos.getY(i);
+          const ridge =
+            Math.abs(Math.sin(x * 0.42) * 1.4) +
+            Math.abs(Math.sin(x * 0.18 + 1.2) * 2.2) +
+            Math.abs(Math.sin(x * 0.85 + 0.4) * 0.55) +
+            Math.sin(x * 1.7) * 0.18;
+          const peak = Math.max(0, y + 2.2) * 0.55 * ridge * hScale;
+          pos.setZ(i, peak);
+        }
+        geo.computeVertexNormals();
+        const mat = new THREE.MeshStandardMaterial({
+          color: color, roughness: 1, metalness: 0, transparent: opacity < 1,
+          opacity: opacity, flatShading: true, side: THREE.DoubleSide
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.rotation.x = -Math.PI / 2;
+        mesh.position.set(0, yBase, z);
+        return mesh;
+      }
+      world.add(makeMountains(-10, 0x1a1012, 0.95, 1.0, -2.2));
+      world.add(makeMountains(-6, 0x120c0d, 0.98, 0.75, -2.6));
+      world.add(makeMountains(-2.5, 0x0a0808, 1, 0.45, -2.9));
+
+      // Ground fog plane
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(60, 40),
+        new THREE.MeshBasicMaterial({ color: 0x0c0908, transparent: true, opacity: 0.55 })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -2.9;
+      ground.position.z = -4;
+      world.add(ground);
+
+      // Relic / artifact (hero focal point)
+      const relic = new THREE.Group();
+      world.add(relic);
+
+      const shell = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.28, 1),
+        new THREE.MeshBasicMaterial({ color: 0xd4af37, wireframe: true, transparent: true, opacity: 0.34 })
+      );
+      relic.add(shell);
+
+      const core = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.82, 0),
+        new THREE.MeshStandardMaterial({ color: 0x8b5cf6, emissive: 0x4a2f8a, emissiveIntensity: 0.9, roughness: 0.25, metalness: 0.6, wireframe: true })
+      );
+      relic.add(core);
+
+      relic.add(new THREE.Mesh(
+        new THREE.SphereGeometry(0.72, 32, 32),
+        new THREE.MeshBasicMaterial({ color: 0xffb06a, transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false })
       ));
 
-      // Orbital rings
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.34 });
-      const ringA = new THREE.Mesh(new THREE.TorusGeometry(2.18, 0.008, 6, 160), ringMat);
-      ringA.rotation.x = 1.15;
-      group.add(ringA);
-      const ringB = new THREE.Mesh(
-        new THREE.TorusGeometry(2.55, 0.006, 6, 160),
-        new THREE.MeshBasicMaterial({ color: 0x3ee8ff, transparent: true, opacity: 0.25 })
-      );
+      const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.009, 8, 160), new THREE.MeshBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.38 }));
+      ringA.rotation.x = 1.2;
+      relic.add(ringA);
+      const ringB = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.007, 8, 160), new THREE.MeshBasicMaterial({ color: 0xff6a54, transparent: true, opacity: 0.22 }));
       ringB.rotation.y = 0.9;
-      group.add(ringB);
+      relic.add(ringB);
 
-      // Particle halo
-      const count = window.innerWidth < 700 ? 320 : 620;
-      const positions = new Float32Array(count * 3);
+      const pedestal = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.05, 1.2, 0.18, 32, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false })
+      );
+      pedestal.position.y = -1.55;
+      relic.add(pedestal);
+
+      // Floating ember / dust particles
+      const count = window.innerWidth < 700 ? 420 : 900;
+      const pPos = new Float32Array(count * 3);
+      const pSpeed = new Float32Array(count);
       for (let i = 0; i < count; i++) {
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos(2 * Math.random() - 1);
-        const radius = 1.9 + Math.random() * 1.35;
-        positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-        positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-        positions[i * 3 + 2] = radius * Math.cos(phi);
+        pPos[i * 3] = (Math.random() - 0.5) * 18;
+        pPos[i * 3 + 1] = Math.random() * 8 - 3;
+        pPos[i * 3 + 2] = (Math.random() - 0.5) * 14 - 2;
+        pSpeed[i] = 0.15 + Math.random() * 0.45;
       }
-      const particleGeo = new THREE.BufferGeometry();
-      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      const halo = new THREE.Points(particleGeo, new THREE.PointsMaterial({
-        color: 0x3ee8ff, size: 0.022, transparent: true, opacity: 0.72,
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const dust = new THREE.Points(pGeo, new THREE.PointsMaterial({
+        color: 0xffc88a, size: 0.028, transparent: true, opacity: 0.75,
         blending: THREE.AdditiveBlending, depthWrite: false
       }));
-      group.add(halo);
+      world.add(dust);
 
-      // Sci-fi depth layer: drifting star dust + reactive wireframe shards.
-      const starCount = window.innerWidth < 700 ? 240 : 560;
-      const starPositions = new Float32Array(starCount * 3);
+      // Distant stars
+      const starCount = window.innerWidth < 700 ? 220 : 520;
+      const sPos = new Float32Array(starCount * 3);
       for (let i = 0; i < starCount; i++) {
-        starPositions[i * 3] = (Math.random() - 0.5) * 28;
-        starPositions[i * 3 + 1] = (Math.random() - 0.5) * 18;
-        starPositions[i * 3 + 2] = -4 - Math.random() * 24;
+        sPos[i * 3] = (Math.random() - 0.5) * 30;
+        sPos[i * 3 + 1] = Math.random() * 10 + 1;
+        sPos[i * 3 + 2] = -10 - Math.random() * 18;
       }
-      const starGeo = new THREE.BufferGeometry();
-      starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-      const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
-        color: 0xffffff, size: 0.032, transparent: true, opacity: 0.6,
+      const sGeo = new THREE.BufferGeometry();
+      sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+      const stars = new THREE.Points(sGeo, new THREE.PointsMaterial({
+        color: 0xfff4dd, size: 0.03, transparent: true, opacity: 0.55,
         blending: THREE.AdditiveBlending, depthWrite: false
       }));
-      scene.add(stars);
+      world.add(stars);
 
-      const shards = [];
-      for (let i = 0; i < 4; i++) {
-        const geometry = i % 2
-          ? new THREE.TetrahedronGeometry(0.3, 0)
-          : new THREE.OctahedronGeometry(0.28, 0);
-        const shard = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
-          color: i % 2 ? 0x3ee8ff : 0x8b5cf6,
-          wireframe: true, transparent: true, opacity: 0.46
-        }));
-        shard.userData = { radius: 2.9 + i * 0.38, speed: 0.12 + i * 0.035, phase: i * 1.7 };
-        shards.push(shard);
-        group.add(shard);
-      }
-
-      let mx = 0, my = 0, scrollSpin = 0;
+      // Interaction + scroll parallax
+      let mx = 0, my = 0, targetScroll = 0, scrollP = 0;
       window.addEventListener('pointermove', function (e) {
         mx = (e.clientX / window.innerWidth - 0.5) * 2;
         my = (e.clientY / window.innerHeight - 0.5) * 2;
       }, { passive: true });
-      window.addEventListener('scroll', function () {
-        scrollSpin = window.scrollY * 0.0006;
-      }, { passive: true });
+      function measureScroll() {
+        const rect = wrap.getBoundingClientRect();
+        const total = rect.height + window.innerHeight;
+        const passed = window.innerHeight - rect.top;
+        targetScroll = Math.min(1, Math.max(0, passed / total));
+      }
+      window.addEventListener('scroll', measureScroll, { passive: true });
+      measureScroll();
 
       function resize() {
         const w = wrap.clientWidth;
@@ -568,47 +630,57 @@
       function render() {
         requestAnimationFrame(render);
         if (!visible || document.hidden) return;
-        time += 0.0035;
-        shell.rotation.y = time * 1.05 + mx * 0.3 + scrollSpin;
-        shell.rotation.x = Math.sin(time * 0.7) * 0.16 - my * 0.2;
-        core.rotation.y = -time * 1.5 + mx * 0.4;
-        core.rotation.z = time * 0.5;
-        ringA.rotation.z = time * 0.34;
-        ringB.rotation.y = -time * 0.26;
-        halo.rotation.y = time * 0.12;
-        stars.rotation.z = time * 0.014;
-        stars.position.x += (mx * 0.2 - stars.position.x) * 0.025;
-        stars.position.y += (-my * 0.16 - stars.position.y) * 0.025;
-        shards.forEach(function (shard) {
-          const data = shard.userData;
-          const angle = time * data.speed * 6 + data.phase;
-          shard.position.set(
-            Math.cos(angle) * data.radius,
-            Math.sin(angle * 0.72) * 0.92,
-            Math.sin(angle) * data.radius * 0.5
-          );
-          shard.rotation.x = angle;
-          shard.rotation.y = -angle * 0.6;
-        });
-        group.rotation.y += (mx * 0.22 + scrollSpin * 0.4 - group.rotation.y) * 0.05;
-        group.rotation.x += (my * 0.12 - group.rotation.x) * 0.05;
-        camera.position.x += (mx * 0.34 - camera.position.x) * 0.04;
-        camera.position.y += (-my * 0.22 - camera.position.y) * 0.04;
-        camera.lookAt(0, 0, 0);
+        time += 0.0032;
+        scrollP += (targetScroll - scrollP) * 0.04;
+
+        shell.rotation.y = time * 0.85 + mx * 0.28;
+        shell.rotation.x = Math.sin(time * 0.7) * 0.14 - my * 0.16;
+        core.rotation.y = -time * 1.25 + mx * 0.35;
+        core.rotation.z = time * 0.42;
+        ringA.rotation.z = time * 0.28;
+        ringB.rotation.y = -time * 0.22;
+        pedestal.rotation.y = time * 0.18;
+
+        moon.position.x = -3.6 + Math.sin(time * 0.18) * 0.18 + scrollP * 1.2;
+        moon.position.y = 3.1 - scrollP * 1.6 + Math.cos(time * 0.14) * 0.08;
+        moonHalo.position.copy(moon.position);
+        moonHalo.position.z += 0.05;
+        moonHalo.rotation.z = time * 0.05;
+        moonLight.position.copy(moon.position);
+        moonLight.position.z += 2.2;
+
+        const arr = pGeo.attributes.position.array;
+        for (let i = 0; i < count; i++) {
+          let y = arr[i * 3 + 1] + 0.0025 * pSpeed[i];
+          let x = arr[i * 3] + Math.sin(time * 8 + i) * 0.0008;
+          if (y > 5.2) { y = -3.2; arr[i * 3] = (Math.random() - 0.5) * 18; }
+          arr[i * 3] = x;
+          arr[i * 3 + 1] = y;
+        }
+        pGeo.attributes.position.needsUpdate = true;
+        dust.rotation.y = time * 0.02 + mx * 0.03;
+        stars.rotation.z = time * 0.01;
+
+        camera.position.x += (mx * 0.42 - camera.position.x) * 0.035;
+        camera.position.y += ((0.9 - my * 0.22 - scrollP * 0.9) - camera.position.y) * 0.035;
+        camera.position.z += ((7.2 + scrollP * 1.4) - camera.position.z) * 0.03;
+        camera.lookAt(0, -0.2 - scrollP * 0.6, -1.5);
+
+        world.rotation.y += (mx * 0.06 - world.rotation.y) * 0.03;
+        world.rotation.x += (my * 0.03 - world.rotation.x) * 0.03;
+
         renderer.render(scene, camera);
       }
 
       document.body.classList.add('three-ready');
-      if (reduced) {
-        renderer.render(scene, camera);
-      } else {
-        render();
-      }
+      if (reduced) { measureScroll(); scrollP = targetScroll; renderer.render(scene, camera); }
+      else { render(); }
     } catch (error) {
       // WebGL unavailable or CDN blocked: CSS orb fallback stays visible.
       console.warn('Hero 3D unavailable — using CSS fallback.', error);
     }
   }
+
 
   /* ----------------------------------------------------------
      08 · SIGNAL GLITCH (Active Theory-inspired)
